@@ -19,3 +19,8 @@ export async function exchangeCode(code: string): Promise<string> {
   const data = await res.json()
   return data.access_token
 }
+
+export async function refreshAccessToken(refreshToken: string): Promise<string> {
+  const res = await fetch("https://github.com/login/oauth/access_token", { method: "POST", body: refreshToken })
+  return (await res.json()).access_token
+}

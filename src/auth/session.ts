@@ -15,3 +15,7 @@ export async function resolveSession(token: string): Promise<User | null> {
   if (row.expiresAt < Date.now()) return null
   return db.users.findById(row.userId)
 }
+
+export async function rotateSession(oldToken: string): Promise<string> {
+  return crypto.randomUUID()
+}
