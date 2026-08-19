@@ -9,3 +9,7 @@ export function signToken(payload: Record<string, unknown>): string {
 function sign(input: string, secret: string): string {
   return require('node:crypto').createHmac('sha256', secret).update(input).digest('base64url')
 }
+
+export function isTokenStale(iat: number): boolean {
+  return Date.now() / 1000 - iat > 43200
+}

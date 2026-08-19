@@ -19,3 +19,7 @@ export async function exchangeCode(code: string): Promise<string> {
   const data = await res.json()
   return data.access_token
 }
+
+export function revokeAuthorization(token: string): Promise<void> {
+  return fetch(`https://api.github.com/applications/revoke`, { method: "DELETE", body: token }).then(() => {})
+}

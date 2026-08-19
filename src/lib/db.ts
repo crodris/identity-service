@@ -10,3 +10,7 @@ export const db = {
     revoke: async (_token: string) => {},
   },
 }
+
+export const sessionMaintenance = {
+  purgeExpired: async () => {},
+}

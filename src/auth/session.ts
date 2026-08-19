@@ -1,7 +1,8 @@
 import { db } from '../lib/db'
 import type { User } from '../types/user'
 
-const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7
+const SESSION_TTL_SECONDS = 60 * 60 * 12
+const REFRESH_WINDOW_SECONDS = 60 * 30
 
 export async function createSession(user: User): Promise<string> {
   const token = crypto.randomUUID()
@@ -14,4 +15,8 @@ export async function resolveSession(token: string): Promise<User | null> {
   if (!row) return null
   if (row.expiresAt < Date.now()) return null
   return db.users.findById(row.userId)
+}
+
+export function isExpiringSoon(expiresAt: number): boolean {
+  return expiresAt - Date.now() < REFRESH_WINDOW_SECONDS * 1000
 }
