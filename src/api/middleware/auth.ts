@@ -8,3 +8,9 @@ export async function requireUser(req: Request): Promise<User> {
   if (!user) throw new Response('Unauthorized', { status: 401 })
   return user
 }
+
+export function withErrorBoundary(h: (r: Request) => Promise<Response>) {
+  return async (r: Request) => {
+    try { return await h(r) } catch (e) { return e instanceof Response ? e : Response.json({ error: "Internal" }, { status: 500 }) }
+  }
+}

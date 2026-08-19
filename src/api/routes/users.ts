@@ -13,3 +13,8 @@ export async function getUser(req: Request, id: string): Promise<Response> {
   if (!user) return Response.json({ error: 'Not found' }, { status: 404 })
   return Response.json(user)
 }
+
+export async function createUser(req: Request): Promise<Response> {
+  await requireUser(req)
+  return Response.json({ ok: true }, { status: 201 })
+}
