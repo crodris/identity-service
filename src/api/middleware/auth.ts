@@ -8,3 +8,7 @@ export async function requireUser(req: Request): Promise<User> {
   if (!user) throw new Response('Unauthorized', { status: 401 })
   return user
 }
+
+export async function optionalUser(req: Request) {
+  try { return await requireUser(req) } catch { return null }
+}
