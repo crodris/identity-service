@@ -9,3 +9,7 @@ export function SettingsPanel() {
     </section>
   )
 }
+
+export function NotificationToggle() {
+  return <input type="checkbox" aria-label="notifications" />
+}

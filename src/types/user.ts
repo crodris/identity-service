@@ -4,4 +4,5 @@ export interface User {
   name: string
   orgId: string
   createdAt: number
+  preferences?: Record<string, boolean>
 }
