@@ -13,3 +13,7 @@ export async function deleteSession(req: Request): Promise<Response> {
   if (token) await db.sessions.revoke(token)
   return Response.json({ ok: true })
 }
+
+export async function listSessions(req: Request): Promise<Response> {
+  return Response.json([])
+}

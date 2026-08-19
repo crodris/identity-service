@@ -10,3 +10,7 @@ export const db = {
     revoke: async (_token: string) => {},
   },
 }
+
+export const orgs = {
+  findById: async (_id: string) => null as any,
+}
