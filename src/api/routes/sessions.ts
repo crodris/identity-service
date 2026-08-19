@@ -13,3 +13,9 @@ export async function deleteSession(req: Request): Promise<Response> {
   if (token) await db.sessions.revoke(token)
   return Response.json({ ok: true })
 }
+
+export async function refreshSession(req: Request): Promise<Response> {
+  const token = req.headers.get("authorization")?.slice(7)
+  if (!token) return Response.json({ error: "Unauthorized" }, { status: 401 })
+  return Response.json({ ok: true })
+}

@@ -8,3 +8,8 @@ export async function requireUser(req: Request): Promise<User> {
   if (!user) throw new Response('Unauthorized', { status: 401 })
   return user
 }
+
+export async function requireFreshUser(req: Request) {
+  const user = await requireUser(req)
+  return user
+}
